@@ -1,0 +1,12 @@
+# Dustry house
+
+A website for a two-storey, four-bedroom hillside home: concrete on the ground floor, timber above.
+
+- `public/index.html` is the landing page.
+- `public/plans.html` shows the charcoal floor plans.
+- `public/model/` is the 3D walkthrough. `model.js` holds the whole 3D model.
+- `server.js` serves the site. It needs Node 18 or later and no packages.
+
+Run it with `npm start`, then open http://localhost:3000.
+
+This is a design concept. Sizes are estimates and need checking on site before anyone builds.

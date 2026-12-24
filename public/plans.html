@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Floor plans | Dustry house</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Floor plans of Dustry house from above, with room sizes.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/site.css">
+<style>
+body{background:var(--coal);color:#f1f1f2}
+:focus-visible{outline-color:var(--lamp)}
+h1{font-size:clamp(44px,6.4vw,92px);font-weight:800;letter-spacing:-.04em;margin:22px 0 14px}
+.lead{color:var(--ash)}
+.floor{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px 48px;align-items:start;padding:56px 0}
+.floor h2{font-size:30px;font-weight:700;margin-bottom:14px}
+ol{list-style:none;margin:0 0 22px;padding:0}
+ol button{font:inherit;color:inherit;background:none;border:0;width:100%;min-height:46px;display:grid;grid-template-columns:30px 1fr auto;gap:4px;align-items:center;text-align:left;cursor:pointer;padding:4px 10px 4px 6px;border-radius:5px}
+ol button:hover,ol button[aria-pressed=true]{background:var(--coal2)}
+ol b{color:var(--lamp);font-variant-numeric:tabular-nums}ol small{color:var(--ash);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan{position:relative;touch-action:manipulation}
+.plan img{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 7%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 7%,#000 91%,#0000)}
+.spot{position:absolute;display:grid;place-items:center;border-radius:3px;cursor:pointer;border:2px solid #0000}
+.spot span{font-weight:700;font-size:15px;line-height:1;color:#fff;background:#141517d9;min-width:27px;height:27px;border-radius:14px;display:grid;place-items:center}
+.spot:hover{border-color:#f3b87888}.spot.on{border-color:var(--lamp);background:#f3b87826}.spot.on span{background:var(--lamp);color:var(--ink)}
+.btn{background:var(--lamp);color:var(--ink)}.btn:hover{background:#ffd09b}
+footer{color:var(--ash)}
+@media(max-width:900px){.floor{grid-template-columns:1fr;padding:36px 0}.plan{order:-1;margin-inline:-20px}.floor h2{margin-top:4px}}
+@media(max-width:480px){.spot span{font-size:13px;min-width:22px;height:22px}}
+</style></head><body>
+<div class="wrap">
+<header class="bar"><a href="/">Dustry house</a><nav aria-label="Site"><a href="/model/">3D walkthrough</a><a href="/plans.html" aria-current="page">Floor plans</a></nav></header>
+<main><h1>Floor plans</h1><p class="lead">Choose a room to find it on the plan. The front of the house is at the bottom.</p>
+<div id="floors"></div></main>
+<footer><p>Sizes are inside measurements in metres and feet. They are estimates until someone measures the site.</p></footer>
+</div>
+<script>
+// name, x0, x1, y0, y1 in metres. view = the picture's centre x, centre y, width and height/width.
+const FLOORS=[
+{id:'ground',title:'Ground floor',img:'/img/plan-ground.jpg',alt:'Ground floor from above in charcoal, with the courtyard at the back and cars on the driveway',view:[4.9,4.4,19.5,.8],rooms:[
+['Living room',.2,5.1,.2,5],['Kitchen and island',.2,5.1,5,9.4],['Entry hall',5.25,7.45,.2,6.2],['Stairs',5.25,7.45,6.2,9.4],['Bedroom 4',7.6,11.2,.2,4.9],['Powder room',7.6,8.9,5.05,6.9],['Dressing',9.05,11.2,5.05,6.9],['Ensuite',7.6,11.2,7.05,9.4],['Courtyard',-.3,8.3,9.68,11.3],['Water tank and heater',8.55,11.4,9.7,11.15]]},
+{id:'upper',title:'Upper floor',img:'/img/plan-upper.jpg',alt:'Upper floor from above in charcoal, with three bedrooms and two bathrooms',view:[5.7,4.8,14.2,.88],rooms:[
+['Primary bedroom',7.6,11.25,.15,4.9],['Primary ensuite',7.6,11.25,5.05,9.45],['Bedroom 2',.15,5.1,.15,4.7],['Bedroom 3',.15,5.1,4.85,9.45],['Shared bath',5.25,7.45,.15,2.6],['Landing',5.25,7.45,2.75,6.2]]}];
+const ft=n=>Math.round(n*3.281);let no=0;
+for(const f of FLOORS){
+const [cx,cy,w,r]=f.view,h=w*r,s=document.createElement('section');s.className='floor';s.id=f.id;
+s.innerHTML=`<div><h2>${f.title}</h2><ol></ol><a class="btn" href="/model/#${f.id}">See this floor in 3D</a></div><div class="plan"><img src="${f.img}" width="2200" height="${Math.round(2200*r)}" alt="${f.alt}"></div>`;
+const ol=s.querySelector('ol'),plan=s.querySelector('.plan'),all=[];
+for(const [name,x0,x1,y0,y1] of f.rooms){no++;
+const li=document.createElement('li'),b=document.createElement('button'),d=document.createElement('div');
+b.setAttribute('aria-pressed','false');b.innerHTML=`<b>${no}</b><span>${name}</span><small>${(x1-x0).toFixed(1)} × ${(y1-y0).toFixed(1)} m<br>${ft(x1-x0)} × ${ft(y1-y0)} ft</small>`;
+d.className='spot';d.title=name;d.innerHTML=`<span aria-hidden="true">${no}</span>`;
+Object.assign(d.style,{left:(x0-cx+w/2)/w*100+'%',width:(x1-x0)/w*100+'%',top:(cy+h/2-y1)/h*100+'%',height:(y1-y0)/h*100+'%'});
+const pick=()=>{const on=!d.classList.contains('on');all.forEach(([p,q])=>{p.classList.remove('on');q.setAttribute('aria-pressed','false')});d.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
+b.onclick=()=>{pick();if(innerWidth<=900&&d.classList.contains('on'))plan.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.onclick=pick;
+all.push([d,b]);li.append(b);ol.append(li);plan.append(d)}
+document.querySelector('#floors').append(s)}
+</script></body></html>

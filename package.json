@@ -1,0 +1,8 @@
+{
+  "name": "dustry-house",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for Dustry house, with a 3D walkthrough",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
