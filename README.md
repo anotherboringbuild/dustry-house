@@ -1,6 +1,6 @@
 # Dustry house
 
-A website for a two-storey, four-bedroom hillside home: concrete on the ground floor, timber above.
+A website for a two-storey, four-bedroom hillside home with a guest unit: concrete on the ground floor, timber above.
 
 - `public/index.html` is the landing page.
 - `public/plans.html` shows the charcoal floor plans.

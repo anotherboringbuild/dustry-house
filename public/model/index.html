@@ -48,22 +48,23 @@ p,ul{margin:0 0 10px}ul{padding-left:18px}li{margin-bottom:6px}
 <aside>
 <nav id="site"><a href="/">Dustry house</a><a href="/plans.html">Floor plans</a></nav>
 <h1>Walk through the house</h1>
-<p>Four bedrooms on two floors. Concrete below with a rustic wood face, all timber above. The kitchen has a seated island and opens to a planted courtyard, and the primary ensuite has a skylight, glass shower and robe wall.</p>
+<p>Four bedrooms on two floors, with a one-bedroom guest unit above the courtyard. Concrete below with a rustic wood face, all timber above. A balcony wraps three sides, and a walkway joins it to the guest unit. The kitchen has a seated island and opens to a planted courtyard, and the primary ensuite has a skylight, glass shower and robe wall.</p>
 <p class="soft">Drag to turn, scroll or pinch to zoom. Pick a room to find it.</p>
-<h2>Step inside</h2><div id="walk"><button data-v="ensuite">Primary ensuite</button><button data-v="courtyard">Courtyard</button><button data-v="kitchen">Kitchen</button><button data-v="utility">Water tank</button><button data-v="shed">Farm shed</button></div>
+<h2>Step inside</h2><div id="walk"><button data-v="unit">Guest unit</button><button data-v="guest">Inside the guest unit</button><button data-v="ensuite">Primary ensuite</button><button data-v="courtyard">Courtyard</button><button data-v="kitchen">Kitchen</button><button data-v="utility">Water tank</button><button data-v="shed">Farm shed</button></div>
 <h2>Finished images</h2><div id="shots"></div>
 <h2>Ground floor</h2><div id="r-ground"></div>
 <h2>Upper floor</h2><div id="r-upper"></div>
 <h2>What is estimated</h2>
 <ul class="soft"><li>The existing roof measures about 9.7 × 11 m (32 × 36 ft) from drone photos, give or take half a metre. A tape measure should confirm it before anyone builds.</li>
-<li>The new house is drawn 11.4 × 9.6 m (37 × 31 ft) plus the veranda. That is wider than the old one, so it takes the lean-to's place and the leaning palms have to move about 2.5 m.</li>
+<li>The new house is drawn 11.4 × 9.6 m (37 × 31 ft) plus a 1.83 m (6 ft) balcony. That is wider than the old one, so it takes the lean-to's place and the leaning palms have to move about 2.5 m.</li>
 <li>The stone wall, driveway, block wall, cars and nearest trees sit where the photos show them. The land beyond, and the heights of the slope, are approximate.</li>
-<li>The gap between the kitchen and the stone wall works out at about 2.3 m (7½ ft) from the photos. The deck takes 1.6 m of it and planting the rest. Measure this gap first, because the courtyard depends on it.</li>
+<li>The gap between the kitchen and the stone wall works out at about 2.3 m (7½ ft) from the photos. The new stairs take 0.9 m of it, which leaves a passage of about 1.2 m. Measure this gap first, because the courtyard and stairs depend on it.</li>
+<li>The guest unit sits in a cut in the slope. The slope heights come from the photos, so it needs a survey, a soil engineer and a new retaining wall.</li>
 <li>The farm shed is about 2.3 × 3.6 m. The ground drops away beside the driveway, so it stands on a block base. That base needs a builder's check.</li>
 <li>The water tank is drawn at about 1,000 litres (270 US gallons), with a tank-style heater and a small pump. A plumber should confirm the sizes and the pipe routes.</li>
-<li>The veranda, dressing area, window positions and red metal gable roof are suggestions.</li></ul>
+<li>The balcony, dressing areas, window positions and red metal gable roof are suggestions.</li></ul>
 </aside></main>
-<script src="model.js"></script>
+<script src="model.js?v=5"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 const $=s=>document.querySelector(s),stage=$('#stage'),msg=$('#msg');
@@ -71,10 +72,10 @@ const m=n=>n.toFixed(1),ft=n=>Math.round(n*3.281);
 let view='exterior',picked=null;
 ROOMS.forEach((r,i)=>{r.w=r.x1-r.x0;r.d=r.y1-r.y0;const b=document.createElement('button');b.className='room';b.id='room-'+i;b.setAttribute('aria-pressed','false');
 b.innerHTML=`<b>${r.name}</b><span>${m(r.w)} × ${m(r.d)} m<br>${ft(r.w)} × ${ft(r.d)} ft</span>`;$('#r-'+r.floor).append(b);r.b=b;
-r.t=document.createElement('div');r.t.className='tag';r.t.innerHTML=`<i>${r.name}</i><em>${({'Kitchen and island':'Kitchen','Entry hall':'Hall','Water tank and heater':'Water','Powder room':'WC','Primary bedroom':'Primary','Primary ensuite':'Ensuite','Shared bath':'Bath'})[r.name]||r.name.replace('Bedroom','Bed')}</em><small>${m(r.w)} × ${m(r.d)} m</small>`;r.t.hidden=true;stage.append(r.t)});
-const SH=[['ensuite','Primary ensuite'],['ensuite-toilet','Ensuite, toilet side'],['courtyard','Courtyard'],['kitchen','Kitchen to courtyard'],['utility','Water tank and heater'],['shed','Farm shed'],['exterior','From the driveway corner'],['yard','From the yard'],['driveway','Driveway side'],['photo-0043','From the air'],['living','Living and kitchen'],['primary','Primary bedroom']];
-$('#shots').innerHTML=SH.map(([f,t])=>`<button data-f="${f}"><img src="${f}.jpg" alt="${t}" loading="lazy">${t}</button>`).join('');
-$('#shots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$('#still img');i.src=b.dataset.f+'.jpg';i.alt=b.innerText;$('#still').hidden=false;if(innerWidth<=860)stage.scrollIntoView()};
+r.t=document.createElement('div');r.t.className='tag';r.t.innerHTML=`<i>${r.name}</i><em>${({'Kitchen and island':'Kitchen','Laundry / store':'Laundry','Primary dressing':'Dressing','Guest living and kitchen':'Guest living','Guest bedroom':'Guest bed','Water tank and heater':'Water','Powder room':'WC','Primary bedroom':'Primary','Primary ensuite':'Ensuite','Shared bath':'Bath'})[r.name]||r.name.replace('Bedroom','Bed')}</em><small>${m(r.w)} × ${m(r.d)} m</small>`;r.t.hidden=true;stage.append(r.t)});
+const SH=[['guest','Guest unit and walkway'],['courtyard','Courtyard and stairs'],['guest-front','Guest unit from above the driveway'],['guest-living','Guest living and kitchen'],['guest-bedroom','Guest bedroom'],['terrace','Terrace and slat wall'],['ensuite','Primary ensuite'],['ensuite-toilet','Ensuite, toilet side'],['kitchen','Kitchen to courtyard'],['utility','Water tank and heater'],['shed','Farm shed'],['exterior','From the driveway corner'],['yard','From the yard'],['driveway','Driveway side'],['photo-0043','From the air'],['living','Living and kitchen'],['primary','Primary bedroom']];
+$('#shots').innerHTML=SH.map(([f,t])=>`<button data-f="${f}"><img src="${f}.jpg?v=5" alt="${t}" loading="lazy">${t}</button>`).join('');
+$('#shots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$('#still img');i.src=b.dataset.f+'.jpg?v=5';i.alt=b.innerText;$('#still').hidden=false;if(innerWidth<=860)stage.scrollIntoView()};
 $('#still button').onclick=()=>$('#still').hidden=true;
 try{
 const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
@@ -96,7 +97,7 @@ if(!small){const [{EffectComposer},{RenderPass},{GTAOPass},{OutputPass}]=await P
 comp=new EffectComposer(gl,new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,samples:4}));comp.addPass(new RenderPass(sc,cam));const ao=new GTAOPass(sc,cam,8,8);ao.updateGtaoMaterial({radius:.6,distanceExponent:1.5,thickness:1,scale:1.1});ao.blendIntensity=.9;comp.addPass(ao);comp.addPass(new OutputPass())}
 const hi=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:'#ff9a3d',transparent:true,opacity:.7,depthWrite:false,toneMapped:false}));hi.rotation.x=-Math.PI/2;hi.visible=false;sc.add(hi);
 const glow=new T.Group();sc.add(glow);[['ensuite',8.2,5.1,-8.95,3],['ensuite',10.8,5.0,-7.55,3],['ensuite',9.4,5.2,-6.6,7],['courtyard',1.5,2.5,-10.1,5],['courtyard',4.2,2.5,-10.1,5],['courtyard',7,2.4,-10.2,5],['courtyard',7.9,.5,-10.5,3],['courtyard',2.6,2.4,-7,9],['kitchen',2.6,2.3,-6.2,7],['kitchen',2.6,2.3,-8.2,7],['kitchen',4,2.4,-10.2,6]].forEach(([v,x,y,z,i])=>{const l=new T.PointLight('#ffc78a',i,9,1.7);l.position.set(x,y,z);l.userData.v=v;glow.add(l)});
-let wantTrees=false,names=true;const V={exterior:[[-13.5,9.2,13.2],[4.8,2.4,-3.6]],ground:[[5.7,23.5,-2.4],[5.7,0,-5.0]],upper:[[5.7,24,-1.6],[5.7,3,-4.3]],open:[[-15.5,13,17.5],[5,5.4,-4]],ensuite:[[9.75,4.5,-5.2],[9.7,4.48,-5.6]],courtyard:[[-.1,1.55,-10.4],[.3,1.54,-10.41]],kitchen:[[3.9,1.6,-5.0],[3.78,1.57,-5.39]],utility:[[13.1,2.15,-9.75],[12.71,1.97,-9.83]],shed:[[-7.75,1.75,-10.35],[-8.07,1.7,-10.58]]},IN=['ensuite','courtyard','kitchen','utility','shed'];
+let wantTrees=false,names=true;const V={exterior:[[-13.5,9.2,13.2],[4.8,2.4,-3.6]],ground:[[5.7,23.5,-2.4],[5.7,0,-5.0]],upper:[[5.7,31,-5.2],[5.7,3,-7.9]],unit:[[16.6,8.2,-8.2],[8,3.7,-13.2]],guest:[[7.75,4.6,-13.45],[7.5,4.55,-13.75]],open:[[-15.5,13,17.5],[5,5.4,-4]],ensuite:[[9.75,4.5,-5.2],[9.7,4.48,-5.6]],courtyard:[[-.1,1.55,-10.4],[.3,1.54,-10.41]],kitchen:[[3.9,1.6,-5.0],[3.78,1.57,-5.39]],utility:[[13.1,2.15,-9.75],[12.71,1.97,-9.83]],shed:[[-7.75,1.75,-10.35],[-8.07,1.7,-10.58]]},IN=['guest','ensuite','courtyard','kitchen','utility','shed'];
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let wasIn=false,anim=0,anim2=false,rest=0;
 function draw(){comp&&!anim2?comp.render():gl.render(sc,cam);const W=stage.clientWidth,H=stage.clientHeight,p=new T.Vector3();
