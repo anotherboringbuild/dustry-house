@@ -2,70 +2,76 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Dustry house in 3D</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1410);--ink:light-dark(#241912,#f4ece4);--soft:light-dark(#6a5a4e,#bba999);--line:light-dark(#e4dcd4,#3b2e25);--accent:light-dark(#8c4718,#e6a366);--on:light-dark(#fff,#241912);--pick:light-dark(#f6e9dd,#35261b)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#6e6e73,#98989d);--line:light-dark(#3c3c4326,#54545899);--fill:light-dark(#7878801f,#7878803d);--link:light-dark(#0066cc,#2997ff);--blue:#0071e3;--glass:light-dark(#ffffffc7,#2c2c2ec7);--thumb:light-dark(#fff,#636366);--lift:0 0 0 .5px #0000001f,0 6px 24px #00000033}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
-main{display:grid;grid-template-columns:minmax(0,1fr) 350px;height:100vh;height:100dvh}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;height:100vh;height:100dvh}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #stage{position:relative;overflow:hidden;background:#c5d8e2}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-#msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#241912}
-#views{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;background:var(--bg);border-radius:12px;padding:4px;box-shadow:0 4px 18px #0004}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;border-radius:9px}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-#views button{padding:0 14px;font-weight:600;white-space:nowrap}
-#views button[aria-pressed=true]{background:var(--accent);color:var(--on)}
-.tag{position:absolute;left:0;top:0;pointer-events:none;background:#fffffff0;color:#241912;border-radius:7px;padding:2px 8px;font-size:13px;line-height:1.3;font-weight:600;text-align:center;white-space:nowrap}
+#msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:#1d1d1f}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .18s,background-color .18s,opacity .18s}
+button:active{transform:scale(.96);opacity:.75}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--lift)}
+#views{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;border-radius:26px;padding:4px}
+#views button{position:relative;padding:0 18px;font-size:15px;font-weight:500;white-space:nowrap;border-radius:22px}
+#views button[aria-pressed=true]{font-weight:600}
+#thumb{position:absolute;left:0;top:4px;height:44px;border-radius:22px;background:var(--thumb);box-shadow:0 1px 4px #0000002e;transition:transform .32s cubic-bezier(.3,.8,.3,1),width .32s cubic-bezier(.3,.8,.3,1),opacity .2s}
+#zoom{position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:4;display:grid;width:48px;border-radius:24px;overflow:hidden}
+#zoom button{height:48px;display:grid;place-items:center}#zoom button+button{border-top:.5px solid var(--line)}#zoom button:active{transform:none;background:var(--fill)}
+#zoom button:focus-visible{outline-offset:-4px;border-radius:24px}
+#zoom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{position:absolute;top:16px;right:16px;padding:0 18px;border-radius:22px;font-size:15px;font-weight:500}
+.tag{position:absolute;left:0;top:0;pointer-events:none;background:#ffffffeb;color:#1d1d1f;border-radius:10px;padding:3px 9px;font-size:13px;line-height:1.3;font-weight:600;text-align:center;white-space:nowrap;box-shadow:0 1px 5px #0000002e}
 .tag i,.tag em{font-style:normal}.tag em{display:none}.tag small{display:block;font-weight:400;font-size:13px}
-aside{overflow-y:auto;padding:26px 22px}
-h1{font-size:32px;line-height:1.05;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:17px;margin:24px 0 4px}
-p,ul{margin:0 0 10px}ul{padding-left:18px}li{margin-bottom:6px}
-#site{display:flex;gap:18px;margin:-6px 0 14px}#site a{color:var(--accent);font-weight:600;min-height:44px;display:flex;align-items:center}
-.soft{color:var(--soft);font-size:15px}
-#walk{display:flex;flex-wrap:wrap;gap:8px}#walk button{border:1px solid var(--line);padding:0 14px;font-weight:600}#walk button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
-#shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#shots button{padding:0;text-align:left;font-size:14px;line-height:1.3}
-#shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:7px;margin-bottom:4px}
-#still{position:absolute;inset:0;background:#120d0a;z-index:3;display:grid;place-items:center}#still[hidden]{display:none}
-#still img{max-width:100%;max-height:100%;object-fit:contain;position:absolute;inset:0;margin:auto}
-#still button,#trees,#names{position:absolute;top:14px;right:14px;background:var(--bg);padding:0 16px;font-weight:600;box-shadow:0 4px 18px #0004}
-.room{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:4px 6px}
-.room:hover,.room[aria-pressed=true]{background:var(--pick)}
-.room b{font-weight:600}.room span{color:var(--soft);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:860px){main{display:block;height:auto}#stage{height:68vh;height:68svh}aside{padding:22px 16px}#views button{padding:0 10px;font-size:14px}}
-@media(max-width:480px){.tag small,.tag i{display:none}.tag em{display:inline}.tag{padding:1px 5px}}
+aside{overflow-y:auto;padding:20px 16px 32px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:26px 4px 10px}aside>h2:first-of-type{margin-top:4px}
+#site{display:flex;gap:22px;margin:-10px 4px 8px}#site a{color:var(--link);text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:0 16px;border-radius:22px;background:var(--fill);color:var(--link);font-size:15px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--blue);color:#fff}
+#shots{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+#shots button{text-align:left;font-size:13px;line-height:1.3;align-self:start}
+#shots img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:6px}
+#still{position:absolute;inset:0;background:#000;z-index:3;overflow:hidden;touch-action:none;cursor:zoom-in}
+#still.in{cursor:grab}
+#still img{width:100%;height:100%;object-fit:contain;transform-origin:0 0;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+#still .cap{color:var(--link);font-weight:600}
+.list{background:var(--card);border-radius:12px;overflow:hidden}
+.room{position:relative;display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;padding:7px 16px;font-size:16px}
+.room+.room::before{content:"";position:absolute;left:16px;right:0;top:0;border-top:.5px solid var(--line)}
+.room:active{transform:none;background:var(--fill)}
+.room b{font-weight:400}.room span{color:var(--soft);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.room[aria-pressed=true]{background:var(--blue);color:#fff}.room[aria-pressed=true] span{color:#fff}
+.room:focus-visible{outline-offset:-3px;border-radius:12px}
+@media(hover:hover){.chips button:not([aria-pressed=true]):hover,.room:not([aria-pressed=true]):hover{background-color:light-dark(#78788033,#78788057)}}
+@media(max-width:860px){main{display:block;height:auto}#stage{height:72vh;height:72svh}#views button{padding:0 13px;font-size:14px}#zoom{right:10px}.cap{top:12px;right:10px}}
+@media(max-width:480px){.tag small,.tag i{display:none}.tag em{display:inline}.tag{padding:1px 6px}#views{bottom:12px}#views button{padding:0 11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){button,#thumb{transition:none}}
 </style></head><body>
 <main>
 <div id="stage"><div id="msg">Loading the house</div>
-<button id="trees" aria-pressed="false">Show front trees</button>
-<button id="names" aria-pressed="true" hidden>Hide room names</button>
-<div id="still" hidden><img alt=""><button>Back to 3D</button></div>
-<div id="views" role="group" aria-label="View">
-<button data-v="exterior">Outside</button><button data-v="ground">Ground floor</button><button data-v="upper">Upper floor</button><button data-v="open">Pull apart</button></div></div>
+<button id="trees" class="cap glass" aria-pressed="false">Show trees</button>
+<button id="names" class="cap glass" aria-pressed="true" hidden>Hide names</button>
+<div id="still" hidden><img alt="" draggable="false"><button class="cap glass">Done</button></div>
+<div id="zoom" class="glass" role="group" aria-label="Zoom">
+<button data-z="in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-z="out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button data-z="reset" aria-label="Reset the view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<div id="views" class="glass" role="group" aria-label="View"><span id="thumb"></span>
+<button data-v="exterior">Outside</button><button data-v="ground">Ground</button><button data-v="upper">Upper</button><button data-v="open">Pull apart</button></div></div>
 <aside>
 <nav id="site"><a href="/">Dustry house</a><a href="/plans.html">Floor plans</a></nav>
-<h1>Walk through the house</h1>
-<p>Four bedrooms on two floors, with a one-bedroom guest unit above the courtyard. Concrete below and timber above, all faced in the same weathered, rustic boards. A head-high hedge lines the open side of the driveway. A balcony wraps three sides, and a walkway joins it to the guest unit. The kitchen has a seated island and opens to a planted courtyard, and the primary ensuite has a skylight, glass shower and robe wall.</p>
-<p class="soft">Drag to turn, scroll or pinch to zoom. Pick a room to find it.</p>
-<h2>Step inside</h2><div id="walk"><button data-v="unit">Guest unit</button><button data-v="guest">Inside the guest unit</button><button data-v="ensuite">Primary ensuite</button><button data-v="courtyard">Courtyard</button><button data-v="kitchen">Kitchen</button><button data-v="utility">Water tank</button><button data-v="shed">Farm shed</button></div>
-<h2>Finished images</h2><div id="shots"></div>
-<h2>Ground floor</h2><div id="r-ground"></div>
-<h2>Upper floor</h2><div id="r-upper"></div>
-<h2>What is estimated</h2>
-<ul class="soft"><li>The existing roof measures about 9.7 × 11 m (32 × 36 ft) from drone photos, give or take half a metre. A tape measure should confirm it before anyone builds.</li>
-<li>The new house is drawn 11.4 × 9.6 m (37 × 31 ft) plus a 1.83 m (6 ft) balcony. That is wider than the old one, so it takes the lean-to's place and the leaning palms have to move about 2.5 m.</li>
-<li>A new retaining wall holds the front terrace and a parking court of about 113 m² (1,215 sq ft). It is about 2 to 3.5 m high and carries cars, so it needs a soil engineer and a vehicle barrier. Check the property line too.</li>
-<li>The stone wall, driveway, cars and most nearby trees sit where the photos show them. Three trees and one palm have moved for the new wall. The land beyond, and the heights of the slope, are approximate.</li>
-<li>The gap between the kitchen and the stone wall works out at about 2.3 m (7½ ft) from the photos. The new stairs take 0.9 m of it, which leaves a passage of about 1.2 m. Measure this gap first, because the courtyard and stairs depend on it.</li>
-<li>The guest unit sits in a cut in the slope. The slope heights come from the photos, so it needs a survey, a soil engineer and a new retaining wall.</li>
-<li>The farm shed is about 2.3 × 3.6 m. The ground drops away beside the driveway, so it stands on a block base. That base needs a builder's check.</li>
-<li>The water tank is drawn at about 1,000 litres (270 US gallons), with a tank-style heater and a small pump. A plumber should confirm the sizes and the pipe routes.</li>
-<li>The balcony, dressing areas, window positions and red metal gable roof are suggestions.</li></ul>
+<h1 class="sr">Dustry house in 3D</h1>
+<h2>Zoom to</h2><div class="chips"><button data-v="parking">Parking</button><button data-v="stairs">Stairs</button><button data-v="terrace">Terrace</button><button data-v="balcony">Balcony</button><button data-v="solar">Solar panels</button><button data-v="skylights">Skylights</button><button data-v="unit">Guest unit</button></div>
+<h2>Step inside</h2><div class="chips"><button data-v="kitchen">Kitchen</button><button data-v="landing">Landing</button><button data-v="ensuite">Primary ensuite</button><button data-v="guest">Guest unit</button><button data-v="courtyard">Courtyard</button><button data-v="utility">Water tank</button><button data-v="shed">Farm shed</button></div>
+<h2>Images</h2><div id="shots"></div>
+<h2>Ground floor</h2><div id="r-ground" class="list"></div>
+<h2>Upper floor</h2><div id="r-upper" class="list"></div>
 </aside></main>
-<script src="model.js?v=6"></script>
+<script src="model.js?v=8"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
 const $=s=>document.querySelector(s),stage=$('#stage'),msg=$('#msg');
@@ -74,10 +80,23 @@ let view='exterior',picked=null;
 ROOMS.forEach((r,i)=>{r.w=r.x1-r.x0;r.d=r.y1-r.y0;const b=document.createElement('button');b.className='room';b.id='room-'+i;b.setAttribute('aria-pressed','false');
 b.innerHTML=`<b>${r.name}</b><span>${m(r.w)} × ${m(r.d)} m<br>${ft(r.w)} × ${ft(r.d)} ft</span>`;$('#r-'+r.floor).append(b);r.b=b;
 r.t=document.createElement('div');r.t.className='tag';r.t.innerHTML=`<i>${r.name}</i><em>${({'Kitchen and island':'Kitchen','Laundry / store':'Laundry','Primary dressing':'Dressing','Guest living and kitchen':'Guest living','Guest bedroom':'Guest bed','Water tank and heater':'Water','Powder room':'WC','Primary bedroom':'Primary','Primary ensuite':'Ensuite','Shared bath':'Bath'})[r.name]||r.name.replace('Bedroom','Bed')}</em><small>${m(r.w)} × ${m(r.d)} m</small>`;r.t.hidden=true;stage.append(r.t)});
-const SH=[['guest','Guest unit and walkway'],['courtyard','Courtyard and stairs'],['guest-front','Guest unit from above the driveway'],['guest-living','Guest living and kitchen'],['guest-bedroom','Guest bedroom'],['parking','Parking, hedge and new wall'],['hedge','Hedge along the driveway'],['terrace','Terrace and new wall'],['ensuite','Primary ensuite'],['ensuite-toilet','Ensuite, toilet side'],['kitchen','Kitchen to courtyard'],['utility','Water tank and heater'],['shed','Farm shed'],['exterior','From the driveway corner'],['yard','From the yard'],['driveway','Driveway side'],['photo-0043','From the air'],['living','Living and kitchen'],['primary','Primary bedroom']];
-$('#shots').innerHTML=SH.map(([f,t])=>`<button data-f="${f}"><img src="${f}.jpg?v=6" alt="${t}" loading="lazy">${t}</button>`).join('');
-$('#shots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$('#still img');i.src=b.dataset.f+'.jpg?v=6';i.alt=b.innerText;$('#still').hidden=false;if(innerWidth<=860)stage.scrollIntoView()};
+const SH=[['guest','Guest unit and walkway'],['courtyard','Courtyard and stairs'],['guest-front','Guest unit from above the driveway'],['guest-living','Guest living and kitchen'],['guest-bedroom','Guest bedroom'],['parking','Parking, hedge and new wall'],['hedge','Hedge along the driveway'],['terrace','Terrace and new wall'],['solar','Solar panels'],['stairs','Open stairs'],['landing','Open landing by the stairs'],['from-above','Parking from above'],['skylight','Skylight over the landing'],['bath','Shared bathroom'],['ensuite','Primary ensuite'],['ensuite-toilet','Ensuite, toilet side'],['kitchen','Kitchen to courtyard'],['utility','Water tank and heater'],['shed','Farm shed'],['exterior','From the driveway corner'],['yard','From the yard'],['driveway','Driveway side'],['photo-0043','From the air'],['living','Living and kitchen'],['primary','Primary bedroom']];
+$('#shots').innerHTML=SH.map(([f,t])=>`<button data-f="${f}"><img src="${f}.jpg?v=8" alt="${t}" loading="lazy">${t}</button>`).join('');
+$('#shots').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=$('#still img');i.src=b.dataset.f+'.jpg?v=8';i.alt=b.innerText;$('#still').hidden=false;zs(0);if(innerWidth<=860)stage.scrollIntoView()};
 $('#still button').onclick=()=>$('#still').hidden=true;
+// zoom and drag inside a finished image. f=0 puts it back; x,y is the spot that stays still
+const st=$('#still');let sz=1,sx=0,sy=0;
+function zs(f,x=st.clientWidth/2,y=st.clientHeight/2){const n=f?Math.min(6,Math.max(1,sz*f)):1,k=n/sz;sx=x-(x-sx)*k;sy=y-(y-sy)*k;sz=n;ps()}
+function ps(){sx=Math.min(0,Math.max(st.clientWidth*(1-sz),sx));sy=Math.min(0,Math.max(st.clientHeight*(1-sz),sy));$('#still img').style.transform=`translate(${sx}px,${sy}px) scale(${sz})`;st.classList.toggle('in',sz>1)}
+const at=(el,e)=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+// one or two fingers on an element: move(dx,dy) and pinch(factor,x,y)
+function fingers(el,move,pinch,when=()=>true){const P=new Map();const end=e=>P.delete(e.pointerId);
+el.addEventListener('pointerdown',e=>{if(!when()||e.target.closest('button'))return;P.set(e.pointerId,at(el,e))});
+el.addEventListener('pointermove',e=>{const a=P.get(e.pointerId);if(!a)return;const b=at(el,e);P.set(e.pointerId,b);if(P.size===1)move(b[0]-a[0],b[1]-a[1]);else if(P.size===2){const o=[...P].find(([k])=>k!==e.pointerId)[1],d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])||1;pinch(d(b,o)/d(a,o),(b[0]+o[0])/2,(b[1]+o[1])/2)}});
+for(const n of['pointerup','pointercancel','pointerleave'])el.addEventListener(n,end)}
+fingers(st,(x,y)=>{sx+=x;sy+=y;ps()},zs);
+st.addEventListener('wheel',e=>{e.preventDefault();zs(Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)),...at(st,e))},{passive:false});
+st.addEventListener('dblclick',e=>{if(!e.target.closest('button'))zs(sz>1?0:2.5,...at(st,e))});
 try{
 const T=await import('three'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
 const gl=new T.WebGLRenderer({antialias:true});gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;gl.toneMapping=T.ACESFilmicToneMapping;gl.toneMappingExposure=1.05;
@@ -88,7 +107,7 @@ for(let i=0;i<a.count;i++){const y=a.getY(i)/10;y<0?q.lerpColors(k[1],k[0],Math.
 g.setAttribute('color',new T.Float32BufferAttribute(c,3));s.add(new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));sc.environment=new T.PMREMGenerator(gl).fromScene(s).texture;sc.environmentIntensity=.85}
 const sun=new T.DirectionalLight('#ffe9c9',3.6);sun.position.set(18.5,24,16);sun.target.position.set(5,0,-4);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 Object.assign(sun.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:75});sc.add(sun,sun.target);
-const cam=new T.PerspectiveCamera(38,1,.1,200),ctl=new OrbitControls(cam,gl.domElement);ctl.maxPolarAngle=1.54;ctl.minDistance=4;ctl.maxDistance=60;ctl.enableDamping=false;
+const cam=new T.PerspectiveCamera(38,1,.1,200),ctl=new OrbitControls(cam,gl.domElement);ctl.maxPolarAngle=1.54;ctl.minDistance=.6;ctl.maxDistance=60;ctl.enableDamping=false;ctl.zoomToCursor=true;ctl.zoomSpeed=1.4;
 const buf=await new Response(new Blob([Uint8Array.from(atob(MODEL),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();window.MODEL='';
 const {scene:house}=await new GLTFLoader().parseAsync(buf,'');
 house.traverse(o=>{if(o.isMesh){const g=o.material.transparent;if(o.material.map)o.material.map.anisotropy=8;o.castShadow=!g;o.receiveShadow=!g;if(g)o.material.depthWrite=false;if(o.material.name==='lamp'){o.material.emissive.set('#ffd9a0');o.material.emissiveIntensity=1.6}}});sc.add(house);
@@ -96,31 +115,43 @@ const G=n=>house.getObjectByName(n),upper=G('upper'),roof=G('roof'),ver=G('veran
 const small=innerWidth<=860;let comp=null;
 if(!small){const [{EffectComposer},{RenderPass},{GTAOPass},{OutputPass}]=await Promise.all(['EffectComposer','RenderPass','GTAOPass','OutputPass'].map(n=>import(`three/addons/postprocessing/${n}.js`)));
 comp=new EffectComposer(gl,new T.WebGLRenderTarget(8,8,{type:T.HalfFloatType,samples:4}));comp.addPass(new RenderPass(sc,cam));const ao=new GTAOPass(sc,cam,8,8);ao.updateGtaoMaterial({radius:.6,distanceExponent:1.5,thickness:1,scale:1.1});ao.blendIntensity=.9;comp.addPass(ao);comp.addPass(new OutputPass())}
-const hi=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:'#ff9a3d',transparent:true,opacity:.7,depthWrite:false,toneMapped:false}));hi.rotation.x=-Math.PI/2;hi.visible=false;sc.add(hi);
+const hi=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({color:'#2997ff',transparent:true,opacity:.22,depthWrite:false,toneMapped:false}));hi.rotation.x=-Math.PI/2;hi.visible=false;sc.add(hi);
 const glow=new T.Group();sc.add(glow);[['ensuite',8.2,5.1,-8.95,3],['ensuite',10.8,5.0,-7.55,3],['ensuite',9.4,5.2,-6.6,7],['courtyard',1.5,2.5,-10.1,5],['courtyard',4.2,2.5,-10.1,5],['courtyard',7,2.4,-10.2,5],['courtyard',7.9,.5,-10.5,3],['courtyard',2.6,2.4,-7,9],['kitchen',2.6,2.3,-6.2,7],['kitchen',2.6,2.3,-8.2,7],['kitchen',4,2.4,-10.2,6]].forEach(([v,x,y,z,i])=>{const l=new T.PointLight('#ffc78a',i,9,1.7);l.position.set(x,y,z);l.userData.v=v;glow.add(l)});
-let wantTrees=false,names=true;const V={exterior:[[-13.5,9.2,13.2],[4.8,2.4,-3.6]],ground:[[5.7,23.5,-2.4],[5.7,0,-5.0]],upper:[[5.7,31,-5.2],[5.7,3,-7.9]],unit:[[16.6,8.2,-8.2],[8,3.7,-13.2]],guest:[[7.75,4.6,-13.45],[7.5,4.55,-13.75]],open:[[-15.5,13,17.5],[5,5.4,-4]],ensuite:[[9.75,4.5,-5.2],[9.7,4.48,-5.6]],courtyard:[[-.1,1.55,-10.4],[.3,1.54,-10.41]],kitchen:[[3.9,1.6,-5.0],[3.78,1.57,-5.39]],utility:[[13.1,2.15,-9.75],[12.71,1.97,-9.83]],shed:[[-7.75,1.75,-10.35],[-8.07,1.7,-10.58]]},IN=['guest','ensuite','courtyard','kitchen','utility','shed'];
+let wantTrees=false,names=true;const V={exterior:[[-13.5,9.2,13.2],[4.8,2.4,-3.6]],ground:[[5.7,23.5,-2.4],[5.7,0,-5.0]],upper:[[5.7,31,-5.2],[5.7,3,-7.9]],unit:[[16.6,8.2,-8.2],[8,3.7,-13.2]],parking:[[-12.5,8.5,4.5],[-4.9,0,-5.4]],stairs:[[5.6,4.4,-3.3],[9.5,.9,-.9]],terrace:[[11.5,4.2,13],[5.7,.8,2]],balcony:[[-8.5,7,8],[-.2,3.4,.2]],solar:[[-3.5,13.5,9],[4.4,6,-3]],skylights:[[14.5,13,-12.5],[8.2,6.3,-5.9]],landing:[[8.75,4.75,-4.4],[8.93,4.6,-4.05]],guest:[[7.75,4.6,-13.45],[7.5,4.55,-13.75]],open:[[-15.5,13,17.5],[5,5.4,-4]],ensuite:[[9.75,4.5,-5.2],[9.7,4.48,-5.6]],courtyard:[[-.1,1.55,-10.4],[.3,1.54,-10.41]],kitchen:[[3.9,1.6,-5.0],[3.78,1.57,-5.39]],utility:[[13.1,2.15,-9.75],[12.71,1.97,-9.83]],shed:[[-7.75,1.75,-10.35],[-8.07,1.7,-10.58]]},IN=['landing','guest','ensuite','courtyard','kitchen','utility','shed'];
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 let wasIn=false,anim=0,anim2=false,rest=0;
 function draw(){comp&&!anim2?comp.render():gl.render(sc,cam);const W=stage.clientWidth,H=stage.clientHeight,p=new T.Vector3();
-ROOMS.forEach(r=>{const on=names&&r.floor===view;r.t.hidden=!on;if(!on)return;p.set((r.x0+r.x1)/2,r.floor==='upper'?3.1:.1,-(r.y0+r.y1)/2).project(cam);r.t.style.transform=`translate(${(p.x+1)*W/2}px,${(1-p.y)*H/2}px) translate(-50%,-50%)`})}
-function go(v,room){view=v;$('#still').hidden=true;const inside=IN.includes(v);$('#trees').hidden=v==='ground'||v==='upper'||inside;$('#names').hidden=!(v==='ground'||v==='upper');ctl.minDistance=inside?.05:4;ctl.maxPolarAngle=inside?2.5:1.54;ctl.enableZoom=ctl.enablePan=!inside;ctl.rotateSpeed=inside?-.35:1;glow.children.forEach(l=>l.visible=l.userData.v===v);gl.toneMappingExposure=v==='courtyard'||v==='utility'||v==='shed'?1.3:inside?1.08:1.05;cam.near=inside?.04:.1;cam.fov=inside?(cam.aspect<1?84:68):38;cam.updateProjectionMatrix();trees.visible=wantTrees&&!$('#trees').hidden;picked=room||null;
-document.querySelectorAll('#views button,#walk button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ROOMS.forEach(r=>{const on=names&&r.floor===view;r.t.hidden=!on;if(!on)return;p.set((r.x0+r.x1)/2,r.floor==='upper'?3.1:.1,-({'Shared bath':.6,'Bedroom 3':2,'Open landing':3.4}[r.name]??(r.y0+r.y1)/2)).project(cam);r.t.style.transform=`translate(${(p.x+1)*W/2}px,${(1-p.y)*H/2}px) translate(-50%,-50%)`})}
+function go(v,room){view=v;$('#still').hidden=true;const inside=IN.includes(v),low=v==='ground'||v==='stairs';$('#trees').hidden=low||v==='upper'||inside;$('#names').hidden=!(v==='ground'||v==='upper');ctl.minDistance=inside?.05:.6;ctl.maxPolarAngle=inside?2.5:1.54;ctl.enableZoom=ctl.enablePan=!inside;ctl.rotateSpeed=inside?-.35:1;glow.children.forEach(l=>l.visible=l.userData.v===v);gl.toneMappingExposure=v==='courtyard'||v==='utility'||v==='shed'?1.3:inside?1.08:1.05;cam.near=inside?.04:.1;cam.fov=inside?(cam.aspect<1?84:68):38;cam.updateProjectionMatrix();trees.visible=wantTrees&&!$('#trees').hidden;picked=room||null;
+document.querySelectorAll('#views button,.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));thumb();
 ROOMS.forEach(r=>r.b.setAttribute('aria-pressed',r===picked));
-upper.visible=v!=='ground';roof.visible=v!=='ground'&&v!=='upper';ver.visible=v!=='ground';
+upper.visible=!low;roof.visible=!low&&v!=='upper';ver.visible=!low;
 hi.visible=!!picked;if(picked){hi.scale.set(picked.w,picked.d,1);hi.position.set((picked.x0+picked.x1)/2,picked.floor==='upper'?3.03:.04,-(picked.y0+picked.y1)/2)}
 const k=inside?1:Math.max(1,(v==='ground'||v==='upper'?1.05:1.3)/cam.aspect),t1=new T.Vector3(...V[v][1]),p1=new T.Vector3(...V[v][0]);
-if(picked){const c=hi.position;const dx=(c.x-5.7)*.15,dz=(c.z+4.3)*.15;t1.x+=dx;p1.x+=dx;t1.z+=dz;p1.z+=dz}
-p1.sub(t1).multiplyScalar(k).add(t1);
+if(picked){const c=hi.position,far=Math.max(6,2.6*Math.max(picked.w/cam.aspect,picked.d));p1.sub(t1).setLength(far);t1.copy(c);p1.add(t1)}
+else p1.sub(t1).multiplyScalar(k).add(t1);
 const p0=cam.position.clone(),t0=ctl.target.clone(),u0=upper.position.y,r0=roof.position.y,u1=v==='open'?3.4:0,r1=v==='open'?6.8:0,s=performance.now(),ms=still.matches||!anim||inside||wasIn?0:750;
 wasIn=inside;const id=++anim;ctl.enabled=false;anim2=true;
 (function step(){if(id!==anim)return;let q=ms?Math.min(1,(performance.now()-s)/ms):1;const e=q*q*(3-2*q);
 cam.position.lerpVectors(p0,p1,e);ctl.target.lerpVectors(t0,t1,e);upper.position.y=u0+(u1-u0)*e;roof.position.y=r0+(r1-r0)*e;cam.lookAt(ctl.target);gl.shadowMap.needsUpdate=true;if(q===1)anim2=false;draw();
 if(q<1)requestAnimationFrame(step);else{ctl.enabled=true;ctl.update();draw()}})()}
 ctl.addEventListener('change',()=>{anim2=true;draw();clearTimeout(rest);rest=setTimeout(()=>{anim2=false;draw()},160)});
-let aspect=0;const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;gl.setSize(w,h,false);comp?.setPixelRatio(gl.getPixelRatio());comp?.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(cam.aspect-aspect)>.25){aspect=cam.aspect;go(view,picked)}else draw()});
-$('#trees').onclick=()=>{wantTrees=!wantTrees;$('#trees').textContent=wantTrees?'Hide front trees':'Show front trees';$('#trees').setAttribute('aria-pressed',wantTrees);trees.visible=wantTrees;gl.shadowMap.needsUpdate=true;draw()};
-$('#names').onclick=()=>{names=!names;$('#names').textContent=names?'Hide room names':'Show room names';$('#names').setAttribute('aria-pressed',names);draw()};
-$('#views').onclick=e=>{const v=e.target.dataset?.v;if(v){go(v);history.replaceState(null,'','#'+v)}};$('#walk').onclick=e=>{const v=e.target.dataset?.v;if(v){go(v);history.replaceState(null,'','#'+v);if(innerWidth<=860)stage.scrollIntoView()}};
+// zoom: fly(to, distance) moves towards a spot; inside a room the lens narrows instead
+function fly(t1,far){const p0=cam.position.clone(),t0=ctl.target.clone(),p1=p0.clone().sub(t0).setLength(far).add(t1),s=performance.now(),ms=still.matches?0:380,id=++anim;ctl.enabled=false;anim2=true;
+(function step(){if(id!==anim)return;const q=ms?Math.min(1,(performance.now()-s)/ms):1,e=q*q*(3-2*q);cam.position.lerpVectors(p0,p1,e);ctl.target.lerpVectors(t0,t1,e);cam.lookAt(ctl.target);if(q===1)anim2=false;draw();if(q<1)requestAnimationFrame(step);else{ctl.enabled=true;ctl.update();draw()}})()}
+const lens=f=>{cam.fov=Math.min(cam.aspect<1?84:68,Math.max(14,cam.fov/f));cam.updateProjectionMatrix();ctl.rotateSpeed=-.35*cam.fov/68;anim2=true;draw();clearTimeout(rest);rest=setTimeout(()=>{anim2=false;draw()},160)};
+const inRoom=()=>IN.includes(view),cv=gl.domElement,ray=new T.Raycaster();
+const zoomBy=f=>inRoom()?lens(f):fly(ctl.target.clone(),Math.min(60,Math.max(.6,cam.position.distanceTo(ctl.target)/f)));
+$('#zoom').onclick=e=>{const z=e.target.closest('button')?.dataset.z;if(!z)return;const f=z==='in'?1.6:1/1.6;if(!st.hidden)zs(z==='reset'?0:f);else z==='reset'?go(view):zoomBy(f)};
+cv.addEventListener('wheel',e=>{if(!inRoom())return;e.preventDefault();lens(Math.exp(-e.deltaY*(e.ctrlKey?.01:.002)))},{passive:false});
+fingers(cv,()=>{},f=>lens(f),inRoom);
+cv.addEventListener('dblclick',e=>{if(inRoom())return lens(1.8);const[x,y]=at(cv,e);ray.setFromCamera(new T.Vector2(x/cv.clientWidth*2-1,1-y/cv.clientHeight*2),cam);
+const shown=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true},h=ray.intersectObject(house,true).find(h=>shown(h.object));if(h)fly(h.point,Math.max(1.6,h.distance*.4))});
+function thumb(){const b=$('#views button[aria-pressed=true]'),t=$('#thumb');t.style.opacity=b?1:0;if(b){t.style.width=b.offsetWidth+'px';t.style.transform=`translateX(${b.offsetLeft}px)`}}
+let aspect=0;const ro=new ResizeObserver(()=>{thumb();if(!st.hidden)ps();const w=stage.clientWidth,h=stage.clientHeight;gl.setSize(w,h,false);comp?.setPixelRatio(gl.getPixelRatio());comp?.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(cam.aspect-aspect)>.25){aspect=cam.aspect;go(view,picked)}else draw()});
+$('#trees').onclick=()=>{wantTrees=!wantTrees;$('#trees').textContent=wantTrees?'Hide trees':'Show trees';$('#trees').setAttribute('aria-pressed',wantTrees);trees.visible=wantTrees;gl.shadowMap.needsUpdate=true;draw()};
+$('#names').onclick=()=>{names=!names;$('#names').textContent=names?'Hide names':'Show names';$('#names').setAttribute('aria-pressed',names);draw()};
+$('#views').onclick=e=>{const v=e.target.dataset?.v;if(v){go(v);history.replaceState(null,'','#'+v)}};document.querySelectorAll('.chips').forEach(c=>c.onclick=e=>{const v=e.target.dataset?.v;if(v){go(v);history.replaceState(null,'','#'+v);if(innerWidth<=860)stage.scrollIntoView()}});
 ROOMS.forEach(r=>r.b.onclick=()=>{go(r.floor,picked===r?null:r);if(innerWidth<=860)stage.scrollIntoView({behavior:still.matches?'auto':'smooth'})});
 const fromHash=()=>{const h=location.hash.slice(1);if(V[h]&&h!==view)go(h)};
 addEventListener('hashchange',fromHash);if(V[location.hash.slice(1)])view=location.hash.slice(1);
