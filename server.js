@@ -1,7 +1,7 @@
 // Serves the static site in ./public. No packages needed.
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
 const ROOT = path.join(__dirname, 'public'), PORT = process.env.PORT || 3000;
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
 const zipped = new Map();
 
 http.createServer((req, res) => {
@@ -18,7 +18,7 @@ http.createServer((req, res) => {
     const ext = path.extname(file), tag = `"${st.size.toString(36)}-${st.mtimeMs.toString(36)}"`;
     const head = { 'Content-Type': TYPES[ext] || 'application/octet-stream', ETag: tag, 'Cache-Control': ext === '.jpg' ? 'public, max-age=86400' : 'no-cache', 'X-Content-Type-Options': 'nosniff' };
     if (req.headers['if-none-match'] === tag) { res.writeHead(304, head); return res.end(); }
-    const text = ext in TYPES && ext !== '.jpg';
+    const text = ext in TYPES && ext !== '.jpg' && ext !== '.pdf';
     if (text) head.Vary = 'Accept-Encoding';
     if (text && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
       const send = buf => { res.writeHead(200, { ...head, 'Content-Encoding': 'gzip', 'Content-Length': buf.length }); res.end(req.method === 'HEAD' ? undefined : buf); };
