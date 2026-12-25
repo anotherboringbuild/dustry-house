@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101011">
 <meta property="og:title" content="Dustry house"><meta property="og:description" content="A four-bedroom hillside home you can walk through in 3D."><meta property="og:image" content="/img/hero-evening.jpg">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="/img/hero-evening.jpg?v=10">
+<link rel="preload" as="image" href="/img/hero-evening.jpg?v=11">
 <link rel="stylesheet" href="/site.css?v=9">
 <style>
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;max-height:1300px;overflow:hidden;background:#8090b0}
@@ -47,7 +47,7 @@
 <nav class="nav glass" aria-label="Site"><a href="/" aria-current="page">Dustry house</a><a href="/model/">3D</a><a href="/plans.html">Plans</a></nav>
 <main>
 <section class="hero" id="hero">
-<img src="/img/hero-evening.jpg?v=10" width="2560" height="1440" alt="The house after sunset, with warm light in the windows, a black hip roof and a wraparound balcony" fetchpriority="high">
+<img src="/img/hero-evening.jpg?v=11" width="2560" height="1440" alt="The house after sunset, with warm light in the windows, a black hip roof and a wraparound balcony" fetchpriority="high">
 <img id="day" alt="" width="2560" height="1440">
 <div class="wrap"><div><h1>Dustry house</h1>
 <div class="row"><a class="btn solid" href="/model/">Explore in 3D</a><a class="btn glass" href="/plans.html">Floor plans</a></div></div>
@@ -57,7 +57,7 @@
 <section class="tour"><div class="wrap head"><h2>Look around</h2><div class="seg" id="group" role="group" aria-label="Pictures"><button data-v="out" aria-pressed="true">Outside</button><button data-v="in" aria-pressed="false">Inside</button><button data-v="guest" aria-pressed="false">Guest unit</button></div></div>
 <div id="rail" tabindex="0" aria-label="Pictures of the house"></div>
 <div class="wrap arrows"><button class="round" id="prev" aria-label="Previous picture"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="round" id="next" aria-label="Next picture"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></section>
-<section class="three"><img src="/img/exterior-evening.jpg?v=10" width="1800" height="1200" loading="lazy" alt="The house from the driveway corner in the evening, with the balcony and terrace lit">
+<section class="three"><img src="/img/exterior-evening.jpg?v=11" width="1800" height="1200" loading="lazy" alt="The house from the driveway corner in the evening, with the balcony and terrace lit">
 <div class="wrap"><h2>Step inside in 3D</h2><div class="jump" id="jump"></div><a class="btn solid" href="/model/">Open the 3D house</a></div></section>
 <section class="plans wrap"><div class="head"><h2>Floor plans</h2><div class="seg" id="level" role="group" aria-label="Floor"><button data-v="ground" aria-pressed="true">Ground</button><button data-v="upper" aria-pressed="false">Upper</button><button data-v="guest" aria-pressed="false">Guest unit</button></div></div>
 <a class="floor" id="floor" href="/plans.html#ground" aria-label="Open the floor plans"></a><p style="margin-top:28px"><a class="btn solid" href="/plans.html#drawings">Architecture drawings</a></p></section>
@@ -69,19 +69,19 @@ const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:re
 // file, name, place in the 3D view, alt text, tall
 const SETS={
 out:[['exterior','The house','exterior','The house from the driveway corner, with a black hip roof and solar panels'],['terrace','Front terrace','terrace','Paved front terrace with palms, under the balcony'],['courtyard','Courtyard','courtyard','Timber courtyard deck with stairs beside the stone wall',1],['balcony','Balcony','balcony','Tiled balcony outside the bedroom sliding doors'],['yard','Yard side','exterior','The house from the yard, with the balcony wrapping the corner'],['parking','Parking','parking','Four cars parked at an angle behind a tall hedge'],['shed','Farm shed','shed','Blue and black farm shed with crates of fruit and hanging bananas'],['from-above','From above','solar','The black hip roof with solar panels and two skylights, from above']],
-in:[['kitchen','Kitchen','kitchen','Kitchen with a marble island and four stools'],['stairs','Stairs','stairs','Open timber stairs on a black steel beam'],['ensuite','Primary ensuite','ensuite','Stone and timber ensuite with a skylight, glass shower and robe wall',1],['living','Living room','ground','Living room with a sofa, opening to the kitchen'],['primary','Primary bedroom','upper','Primary bedroom with a sliding door to the balcony'],['bedroom-2','Bedroom 2','upper','Corner bedroom with sliding doors on two sides'],['bedroom-3','Bedroom 3','upper','Bedroom with a sliding door to the front balcony'],['bedroom-4','Bedroom 4','ground','Ground floor bedroom with a closet along the whole wall'],['landing','Open landing','landing','Open landing with an armchair beside the stairs'],['bath','Shared bath','upper','Shared bath between two bedrooms']],
+in:[['kitchen','Kitchen','kitchen','Kitchen with a marble island and four stools'],['stairs','Stairs','stairs','Open timber stairs on a black steel beam'],['ensuite','Primary ensuite','ensuite','Stone and timber ensuite with a skylight, glass shower and robe wall',1],['living','Living room','ground','Living room with a sofa, opening to the kitchen'],['primary','Primary bedroom','upper','Primary bedroom with a sliding door to the balcony'],['bedroom-2','Bedroom 2','upper','Corner bedroom with a sliding door to the front balcony and a side window'],['bedroom-3','Bedroom 3','upper','Bedroom with a sliding door to the front balcony'],['bedroom-4','Bedroom 4','ground','Ground floor bedroom with a closet along the whole wall'],['landing','Open landing','landing','Open landing with an armchair beside the stairs'],['bath','Shared bath','upper','Shared bath between two bedrooms']],
 guest:[['guest','Guest unit','unit','Timber guest unit with a porch and a tiled walkway'],['guest-living','Living and kitchen','guest','Guest living room with a sofa, round table and small kitchen'],['guest-bedroom','Bedroom','guest','Guest bedroom with timber walls'],['guest-front','Stairs from the courtyard','unit','Stairs climbing from the courtyard to the guest unit']]};
 const rail=$('#rail'),prev=$('#prev'),next=$('#next');
 const ends=()=>{prev.disabled=rail.scrollLeft<8;next.disabled=rail.scrollLeft>rail.scrollWidth-rail.clientWidth-8};
 const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+18),behavior:calm?'auto':'smooth'});
 prev.onclick=()=>step(-1);next.onclick=()=>step(1);rail.onscroll=ends;new ResizeObserver(ends).observe(rail);
-const show=g=>{rail.innerHTML=SETS[g].map(([f,n,h,a,t],i)=>`<a class="card${t?' tall':''}" href="/model/#${h}"><img src="/model/${f}.jpg?v=10" alt="${a}" ${i>1?'loading="lazy"':''} draggable="false"><h3>${n}</h3><span class="glass">3D</span></a>`).join('');rail.scrollLeft=0;ends()};
+const show=g=>{rail.innerHTML=SETS[g].map(([f,n,h,a,t],i)=>`<a class="card${t?' tall':''}" href="/model/#${h}"><img src="/model/${f}.jpg?v=11" alt="${a}" ${i>1?'loading="lazy"':''} draggable="false"><h3>${n}</h3><span class="glass">3D</span></a>`).join('');rail.scrollLeft=0;ends()};
 segment($('#group'),show);show('out');
 const hero=$('#hero'),day=$('#day');
-segment($('#light'),v=>{if(v==='day'&&!day.src){day.onload=()=>hero.classList.toggle('day',$('#light [data-v=day]').getAttribute('aria-pressed')==='true');day.src='/img/hero.jpg?v=10'}else hero.classList.toggle('day',v==='day')});
+segment($('#light'),v=>{if(v==='day'&&!day.src){day.onload=()=>hero.classList.toggle('day',$('#light [data-v=day]').getAttribute('aria-pressed')==='true');day.src='/img/hero.jpg?v=11'}else hero.classList.toggle('day',v==='day')});
 $('#jump').innerHTML=[['Kitchen','kitchen'],['Stairs','stairs'],['Primary ensuite','ensuite'],['Courtyard','courtyard'],['Balcony','balcony'],['Guest unit','guest']].map(([n,h])=>`<a class="glass" href="/model/#${h}">${n}</a>`).join('');
 const floor=$('#floor'),NAMES={ground:'Ground floor from above',upper:'Upper floor from above',guest:'Guest unit from above'};
-floor.innerHTML=Object.keys(NAMES).map(k=>`<img data-k="${k}" src="/img/plan-${k}.jpg?v=10" alt="${NAMES[k]}" loading="lazy">`).join('');
+floor.innerHTML=Object.keys(NAMES).map(k=>`<img data-k="${k}" src="/img/plan-${k}.jpg?v=11" alt="${NAMES[k]}" loading="lazy">`).join('');
 const level=v=>{floor.href='/plans.html#'+v;floor.querySelectorAll('img').forEach(i=>{i.classList.toggle('on',i.dataset.k===v);i.setAttribute('aria-hidden',i.dataset.k!==v)})};
 segment($('#level'),level);level('ground');
 </script></body></html>
