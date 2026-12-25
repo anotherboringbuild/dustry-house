@@ -58,6 +58,6 @@ b.onclick=()=>{pick();if(innerWidth<=900&&d.classList.contains('on'))plan.scroll
 all.push([d,b]);li.append(b);ol.append(li);plan.append(d)}
 document.querySelector('#floors').append(s)}
 const show=v=>{document.querySelectorAll('.floor').forEach(s=>s.hidden=s.dataset.k!==v);history.replaceState(null,'','#'+v)};
-const set=segment(document.querySelector('#level'),show),from=()=>{const h=location.hash.slice(1);if(h==='drawings'){set('ground');document.querySelector('#drawings').scrollIntoView();return}set(FLOORS.some(f=>f.id===h)?h:'ground')};
+const set=segment(document.querySelector('#level'),show),from=()=>{const h=location.hash.slice(1);if(h==='drawings'){const down=()=>document.querySelector('#drawings').scrollIntoView({behavior:'instant'});set('ground');history.replaceState(null,'','#drawings');down();if(document.readyState!=='complete')addEventListener('load',()=>requestAnimationFrame(down),{once:true});return}set(FLOORS.some(f=>f.id===h)?h:'ground')};
 addEventListener('hashchange',from);from();
 </script></body></html>
