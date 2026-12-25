@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tag i,.tag em{font-style:normal}.tag em{display:none}.tag small{display:block;font-weight:400;font-size:13px}
 aside{overflow-y:auto;padding:20px 16px 32px}
 h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:26px 4px 10px}aside>h2:first-of-type{margin-top:4px}
-#site{display:flex;gap:22px;margin:-10px 4px 8px}#site a{color:var(--link);text-decoration:none;font-weight:500;min-height:44px;display:flex;align-items:center}
+#site{position:absolute;z-index:2;left:16px;top:16px;display:flex;padding:3px;border-radius:25px}#site a{color:inherit;text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center;padding:0 15px;border-radius:22px;white-space:nowrap}#site a:first-child{font-weight:650}#site a:focus-visible{outline:3px solid var(--blue)}@media(hover:hover){#site a:hover{background:var(--fill)}}@media(max-width:860px){#site{left:10px;top:12px}#site a{padding:0 12px;font-size:14px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{padding:0 16px;border-radius:22px;background:var(--fill);color:var(--link);font-size:15px;font-weight:500}
 .chips button[aria-pressed=true]{background:var(--blue);color:#fff}
@@ -54,7 +54,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:26px 4px 10px}as
 @media(prefers-reduced-motion:reduce){button,#thumb{transition:none}}
 </style></head><body>
 <main>
-<div id="stage"><div id="msg">Loading the house</div>
+<div id="stage"><nav id="site" class="glass" aria-label="Site"><a href="/">Dustry house</a><a href="/plans.html">Plans</a></nav><div id="msg">Loading the house</div>
 <button id="trees" class="cap glass" aria-pressed="false">Show trees</button>
 <button id="names" class="cap glass" aria-pressed="true" hidden>Hide names</button>
 <div id="still" hidden><img alt="" draggable="false"><button class="cap glass">Done</button></div>
@@ -63,7 +63,6 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.015em;margin:26px 4px 10px}as
 <div id="views" class="glass" role="group" aria-label="View"><span id="thumb"></span>
 <button data-v="exterior">Outside</button><button data-v="ground">Ground</button><button data-v="upper">Upper</button><button data-v="open">Pull apart</button></div></div>
 <aside>
-<nav id="site"><a href="/">Dustry house</a><a href="/plans.html">Floor plans</a></nav>
 <h1 class="sr">Dustry house in 3D</h1>
 <h2>Zoom to</h2><div class="chips"><button data-v="parking">Parking</button><button data-v="stairs">Stairs</button><button data-v="terrace">Terrace</button><button data-v="balcony">Balcony</button><button data-v="solar">Solar panels</button><button data-v="skylights">Skylights</button><button data-v="unit">Guest unit</button></div>
 <h2>Step inside</h2><div class="chips"><button data-v="kitchen">Kitchen</button><button data-v="landing">Landing</button><button data-v="ensuite">Primary ensuite</button><button data-v="guest">Guest unit</button><button data-v="courtyard">Courtyard</button><button data-v="utility">Water tank</button><button data-v="shed">Farm shed</button></div>

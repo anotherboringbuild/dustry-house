@@ -4,35 +4,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Floor plans of Dustry house and its guest unit from above, with room sizes.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="/site.css">
+<meta name="theme-color" content="#101011">
+<link rel="stylesheet" href="/site.css?v=9">
 <style>
-body{background:var(--coal);color:#f1f1f2}
-:focus-visible{outline-color:var(--lamp)}
-h1{font-size:clamp(44px,6.4vw,92px);font-weight:800;letter-spacing:-.04em;margin:22px 0 14px}
-.floor{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px 48px;align-items:start;padding:56px 0}
-.floor h2{font-size:30px;font-weight:700;margin-bottom:14px}
-ol{list-style:none;margin:0 0 22px;padding:0}
-ol button{font:inherit;color:inherit;background:none;border:0;width:100%;min-height:46px;display:grid;grid-template-columns:30px 1fr auto;gap:4px;align-items:center;text-align:left;cursor:pointer;padding:4px 10px 4px 6px;border-radius:5px}
-ol button:hover,ol button[aria-pressed=true]{background:var(--coal2)}
-ol b{color:var(--lamp);font-variant-numeric:tabular-nums}ol small{color:var(--ash);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.plan{position:relative;touch-action:manipulation}
-.plan img{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 7%,#000 91%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000) intersect,linear-gradient(#0000,#000 7%,#000 91%,#0000)}
-.spot{position:absolute;display:grid;place-items:center;border-radius:3px;cursor:pointer;border:2px solid #0000}
-.spot span{font-weight:700;font-size:15px;line-height:1;color:#fff;background:#141517d9;min-width:27px;height:27px;border-radius:14px;display:grid;place-items:center}
-.spot:hover{border-color:#f3b87888}.spot.on{border-color:var(--lamp);background:#f3b87826}.spot.on span{background:var(--lamp);color:var(--ink)}
-.btn{background:var(--lamp);color:var(--ink)}.btn:hover{background:#ffd09b}
-footer{color:var(--ash)}
-@media(max-width:900px){.floor{grid-template-columns:1fr;padding:36px 0}.plan{order:-1;margin-inline:-20px}.floor h2{margin-top:4px}}
-@media(max-width:480px){.spot span{font-size:13px;min-width:22px;height:22px}}
+main{padding:clamp(100px,14vh,150px) 0 60px}
+h1{font-size:clamp(46px,7.4vw,112px);letter-spacing:-.05em}
+.floor{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px 40px;align-items:start;margin-top:36px}
+ol{list-style:none;margin:0 0 20px;padding:0;background:var(--up);border-radius:22px;overflow:hidden}
+li+li{border-top:.5px solid var(--line)}
+ol button{width:100%;min-height:54px;display:grid;grid-template-columns:30px 1fr auto;gap:6px;align-items:center;text-align:left;padding:7px 18px 7px 14px;transition:background-color .2s}
+ol button:focus-visible{outline-offset:-3px;border-radius:22px}
+ol b{color:var(--lamp);font-weight:600;font-variant-numeric:tabular-nums}ol small{color:var(--soft);font-size:13px;line-height:1.35;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ol button[aria-pressed=true]{background:#fff;color:#111}ol button[aria-pressed=true] :is(b,small){color:#4a4a50}
+.plan{position:relative;border-radius:28px;overflow:hidden;background:#232427;touch-action:manipulation}
+.spot{position:absolute;display:grid;place-items:center;border-radius:8px;cursor:pointer;box-shadow:inset 0 0 0 2px #0000;transition:box-shadow .2s,background-color .2s}
+.spot span{font-weight:600;font-size:14px;line-height:1;color:#fff;background:#141517cc;min-width:28px;height:28px;border-radius:14px;display:grid;place-items:center}
+.spot.on{box-shadow:inset 0 0 0 2.5px #fff;background:#ffffff2e}.spot.on span{background:#fff;color:#111}
+.btn{width:100%}
+@media(hover:hover){.spot:not(.on):hover{box-shadow:inset 0 0 0 2px #ffffff80}ol button:not([aria-pressed=true]):hover{background:#ffffff12}}
+@media(max-width:900px){.floor{grid-template-columns:1fr}}
+@media(max-width:480px){.plan{margin-inline:-16px;border-radius:0}.spot span{font-size:12px;min-width:22px;height:22px}}
 </style></head><body>
-<div class="wrap">
-<header class="bar"><a href="/">Dustry house</a><nav aria-label="Site"><a href="/model/">3D walkthrough</a><a href="/plans.html" aria-current="page">Floor plans</a></nav></header>
-<main><h1>Floor plans</h1>
+<nav class="nav glass" aria-label="Site"><a href="/">Dustry house</a><a href="/model/">3D</a><a href="/plans.html" aria-current="page">Plans</a></nav>
+<main class="wrap"><div class="head"><h1>Floor plans</h1><div class="seg" id="level" role="group" aria-label="Floor"><button data-v="ground" aria-pressed="true">Ground</button><button data-v="upper" aria-pressed="false">Upper</button><button data-v="guest" aria-pressed="false">Guest unit</button></div></div>
 <div id="floors"></div></main>
-<footer><p>Sizes are inside measurements in metres and feet. They are estimates until someone measures the site.</p></footer>
-</div>
+<footer><div class="wrap"><span>Dustry house</span><span>Inside sizes in metres and feet. All sizes are estimates.</span></div></footer>
+<script src="/site.js?v=9"></script>
 <script>
 // name, x0, x1, y0, y1 in metres. view = the picture's centre x, centre y, width and height/width.
 const FLOORS=[
@@ -44,8 +41,8 @@ const FLOORS=[
 ['Living and kitchen',4.15,8.05,13.15,17.85],['Guest bedroom',8.2,11.85,13.15,16.15],['Guest bath',8.2,10.5,16.3,17.85],['Porch',4,13.2,11.9,13]]}];
 const ft=n=>Math.round(n*3.281);let no=0;
 for(const f of FLOORS){
-const [cx,cy,w,r]=f.view,h=w*r,s=document.createElement('section');s.className='floor';s.id=f.id;
-s.innerHTML=`<div><h2>${f.title}</h2><ol></ol><a class="btn" href="/model/#${f.go}">See it in 3D</a></div><div class="plan"><img src="${f.img}" width="2200" height="${Math.round(2200*r)}" alt="${f.alt}"></div>`;
+const [cx,cy,w,r]=f.view,h=w*r,s=document.createElement('section');s.className='floor';s.dataset.k=f.id;s.setAttribute('aria-label',f.title);no=0;
+s.innerHTML=`<div class="plan"><img src="${f.img}" width="2200" height="${Math.round(2200*r)}" alt="${f.alt}"></div><div><ol></ol><a class="btn solid" href="/model/#${f.go}">See it in 3D</a></div>`;
 const ol=s.querySelector('ol'),plan=s.querySelector('.plan'),all=[];
 for(const [name,x0,x1,y0,y1] of f.rooms){no++;
 const li=document.createElement('li'),b=document.createElement('button'),d=document.createElement('div');
@@ -56,4 +53,7 @@ const pick=()=>{const on=!d.classList.contains('on');all.forEach(([p,q])=>{p.cla
 b.onclick=()=>{pick();if(innerWidth<=900&&d.classList.contains('on'))plan.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};d.onclick=pick;
 all.push([d,b]);li.append(b);ol.append(li);plan.append(d)}
 document.querySelector('#floors').append(s)}
+const show=v=>{document.querySelectorAll('.floor').forEach(s=>s.hidden=s.dataset.k!==v);history.replaceState(null,'','#'+v)};
+const set=segment(document.querySelector('#level'),show),from=()=>{const h=location.hash.slice(1);set(FLOORS.some(f=>f.id===h)?h:'ground')};
+addEventListener('hashchange',from);from();
 </script></body></html>
